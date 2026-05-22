@@ -1,17 +1,38 @@
 package viduink;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import viduink.controllers.ProdutoController;
+
+import java.util.Scanner;
+
 public class Main {
     static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
+        var produtoController = new ProdutoController();
+        var scanner = new Scanner(System.in);
+
+        System.out.println("(1) Cadastrar produto");
+        System.out.println("(2) Atualizar produto");
+        System.out.println("(3) Excluir produto");
+
+        System.out.println("\nInforme a ação desejada: ");
+        var opcao = Integer.parseInt(scanner.nextLine());
+
+        switch(opcao) {
+            case 1:
+                produtoController.cadastrarProduto();
+                break;
+            case 2:
+                produtoController.atualizarProduto();
+                break;
+            case 3:
+                produtoController.excluirProduto();
+                break;
+            default:
+                System.out.println("\nOpção inválida!");
+        }
+
+
+
+
         }
     }
-}

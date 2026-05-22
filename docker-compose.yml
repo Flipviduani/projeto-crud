@@ -1,0 +1,39 @@
+services:
+
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_bd_produtos
+    restart: always
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: bd_produtos
+      MYSQL_USER: vidu #Pra que serve essa autenticação?
+      MYSQL_PASSWORD: vidu
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - rede_crud
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: phpmyadmin_bd_produtos
+    restart: always
+    ports:
+      - "5050:80"
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      MYSQL_ROOT_PASSWORD: root
+    depends_on:
+      - mysql
+    networks:
+      - rede_crud
+
+volumes:
+  mysql_data:
+
+networks:
+  rede_crud:
+    driver: bridge
